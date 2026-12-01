@@ -1,0 +1,99 @@
+CAR EVALUATION - CLASSIFICATION EXPERIMENT REPORT
+==========================================================
+
+DATA AND SPLIT
+Rows: 1728 | Features: 6
+Missing values: 0
+Duplicate rows: 0
+Training rows: 1382 | Test rows: 346
+Split: stratified 80/20, random_state=42
+Class counts (stratification):
+       Train  Test
+class             
+unacc    968   242
+acc      307    77
+good      55    14
+vgood     52    13
+
+HELD-OUT TEST RESULTS
+The original six test rows are preserved; max_depth=8 is an additional tree configuration.
+              Algorithm                          Configuration  Accuracy  Precision  Recall  F1-score
+    k-Nearest Neighbors                                    k=3    0.8468     0.8354  0.8468    0.8387
+    k-Nearest Neighbors                                    k=5    0.8613     0.8646  0.8613    0.8476
+    k-Nearest Neighbors                                    k=7    0.8960     0.8913  0.8960    0.8891
+                   OneR                         feature=buying    0.6994     0.4892  0.6994    0.5757
+Categorical Naive Bayes         OrdinalEncoder + CategoricalNB    0.8642     0.8626  0.8642    0.8588
+          Decision Tree entropy, max_depth=5, one-hot encoding    0.8699     0.8399  0.8699    0.8446
+          Decision Tree entropy, max_depth=8, one-hot encoding    0.9480     0.9528  0.9480    0.9478
+Best configuration by test accuracy: Decision Tree (entropy, max_depth=8, one-hot encoding), accuracy=0.9480, weighted F1=0.9478.
+
+CROSS-VALIDATION STABILITY
+Five shuffled stratified folds run only on the 80% training split.
+Each mean and standard deviation is calculated across the five fold scores.
+                     Configuration  Mean Accuracy  Std Accuracy  Mean Precision  Std Precision  Mean Recall  Std Recall  Mean F1-score  Std F1-score
+         k-Nearest Neighbors (k=3)         0.8032        0.0185          0.7905         0.0297       0.8032      0.0185         0.7909        0.0207
+         k-Nearest Neighbors (k=5)         0.8575        0.0181          0.8508         0.0191       0.8575      0.0181         0.8441        0.0209
+         k-Nearest Neighbors (k=7)         0.8980        0.0142          0.8926         0.0117       0.8980      0.0142         0.8904        0.0140
+           Categorical Naive Bayes         0.8495        0.0232          0.8422         0.0275       0.8495      0.0232         0.8379        0.0248
+           Decision Tree (depth=5)         0.8596        0.0146          0.8484         0.0287       0.8596      0.0146         0.8426        0.0210
+Decision Tree (depth=8 diagnostic)         0.9334        0.0111          0.9364         0.0100       0.9334      0.0111         0.9323        0.0113
+                              OneR         0.7004        0.0034          0.4906         0.0047       0.7004      0.0034         0.5770        0.0044
+
+ONER: MANUAL RULES AND ERROR EXPLANATION
+Training majority class: unacc (968/1382 rows). Always predicting this class would make 414 training errors.
+Errors by feature: 414. All feature-value groups choose the same majority class.
+Therefore every OneR feature predicts only the training majority class, and each has the same error count as the majority-class baseline. The first feature in the dataset column order wins the tie; this is a deterministic tie-break, not evidence that it is more informative.
+Selected feature: buying
+Per-feature majority rules:
+ Feature  Training Errors                                                     Rules
+  buying              414 high -> unacc; low -> unacc; med -> unacc; vhigh -> unacc
+   doors              414        2 -> unacc; 3 -> unacc; 4 -> unacc; 5more -> unacc
+lug_boot              414                big -> unacc; med -> unacc; small -> unacc
+   maint              414 high -> unacc; low -> unacc; med -> unacc; vhigh -> unacc
+ persons              414                     2 -> unacc; 4 -> unacc; more -> unacc
+  safety              414                 high -> unacc; low -> unacc; med -> unacc
+Observed split: unacc has 968 training rows; the other three classes total 414. This class imbalance explains why the majority rule is so dominant.
+
+DECISION TREE: WHY THE DEPTH-FIVE TREE MISSES GOOD AND VGOOD
+Training support: good=55, vgood=52; unacc=968.
+The original tree is capped at depth 5 and grew to 5 levels with 9 leaves. On the held-out test set its good recall is 0.000 and vgood recall is 0.000.
+A depth-8 diagnostic, on the same split, grew to 30 leaves and achieved good recall 0.714, vgood recall 0.692, and accuracy 0.948.
+The depth-five cap is the direct limitation: the shallower tree runs out of splits before making leaves that distinguish the rarer classes. Entropy reduction also favors splits that improve the majority classes, so the small good/vgood groups need more specific feature combinations. The depth-eight result is an additional diagnostic configuration; the depth-five baseline remains in the comparison.
+
+DECISION TREE FEATURE IMPORTANCE
+Importances from one-hot category columns are summed by original feature.
+ Feature  Importance
+  safety      0.3564
+ persons      0.3374
+  buying      0.1722
+   maint      0.1340
+   doors      0.0000
+lug_boot      0.0000
+
+HOW TO READ THE RESULTS
+- kNN uses one-hot encoding and scaling; it works well when similar car profiles share labels.
+- OneR is easy to explain but only learns one feature and is strongly affected by class imbalance here.
+- CategoricalNB is efficient, but assumes conditional independence between attributes.
+- Decision trees can model feature interactions; a small depth improves readability but can miss rare classes.
+- Cross-validation uses training data only; the fixed test set remains reserved for the reported held-out results.
+
+GENERATED OUTPUTS
+- class_distribution.png
+- feature_distributions.png
+- oner_feature_errors.png
+- decision_tree.png
+- decision_tree_feature_importance.png
+- accuracy_comparison.png
+- model_metrics_comparison.png
+- cross_validation_stability.png
+- confusion_matrix_knn_k3.png
+- confusion_matrix_knn_k5.png
+- confusion_matrix_knn_k7.png
+- confusion_matrix_one_r.png
+- confusion_matrix_categorical_naive_bayes.png
+- confusion_matrix_decision_tree.png
+- confusion_matrix_decision_tree_depth8.png
+- model_comparison.csv
+- cross_validation_summary.csv
+- decision_tree_feature_importance.csv
+- report.txt

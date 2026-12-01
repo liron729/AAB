@@ -1,0 +1,8 @@
+Algorithm,Configuration,Accuracy,Precision,Recall,F1-score
+k-Nearest Neighbors,k=3,0.8468,0.8354,0.8468,0.8387
+k-Nearest Neighbors,k=5,0.8613,0.8646,0.8613,0.8476
+k-Nearest Neighbors,k=7,0.8960,0.8913,0.8960,0.8891
+OneR,feature=buying,0.6994,0.4892,0.6994,0.5757
+Categorical Naive Bayes,OrdinalEncoder + CategoricalNB,0.8642,0.8626,0.8642,0.8588
+Decision Tree,"entropy, max_depth=5, one-hot encoding",0.8699,0.8399,0.8699,0.8446
+Decision Tree,"entropy, max_depth=8, one-hot encoding",0.9480,0.9528,0.9480,0.9478

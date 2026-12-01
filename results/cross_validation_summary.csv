@@ -1,0 +1,8 @@
+Configuration,Mean Accuracy,Std Accuracy,Mean Precision,Std Precision,Mean Recall,Std Recall,Mean F1-score,Std F1-score
+k-Nearest Neighbors (k=3),0.8032,0.0185,0.7905,0.0297,0.8032,0.0185,0.7909,0.0207
+k-Nearest Neighbors (k=5),0.8575,0.0181,0.8508,0.0191,0.8575,0.0181,0.8441,0.0209
+k-Nearest Neighbors (k=7),0.8980,0.0142,0.8926,0.0117,0.8980,0.0142,0.8904,0.0140
+Categorical Naive Bayes,0.8495,0.0232,0.8422,0.0275,0.8495,0.0232,0.8379,0.0248
+Decision Tree (depth=5),0.8596,0.0146,0.8484,0.0287,0.8596,0.0146,0.8426,0.0210
+Decision Tree (depth=8 diagnostic),0.9334,0.0111,0.9364,0.0100,0.9334,0.0111,0.9323,0.0113
+OneR,0.7004,0.0034,0.4906,0.0047,0.7004,0.0034,0.5770,0.0044
