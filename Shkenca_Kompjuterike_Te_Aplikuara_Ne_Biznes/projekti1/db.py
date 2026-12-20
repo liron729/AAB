@@ -66,6 +66,37 @@ def init_db(database_path: Optional[DatabasePath] = None) -> None:
                 FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE,
                 FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT
             );
+
+            CREATE TABLE IF NOT EXISTS daily_sales (
+                id INTEGER PRIMARY KEY,
+                product_id INTEGER NOT NULL,
+                sale_date TEXT NOT NULL,
+                quantity INTEGER NOT NULL CHECK (quantity >= 0),
+                FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+                UNIQUE(product_id, sale_date)
+            );
+
+            CREATE TABLE IF NOT EXISTS stock_movements (
+                id INTEGER PRIMARY KEY,
+                product_id INTEGER NOT NULL,
+                quantity_change INTEGER NOT NULL,
+                movement_type TEXT NOT NULL,
+                note TEXT,
+                created_at TEXT NOT NULL DEFAULT (datetime('now')),
+                FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+            );
+
+            CREATE TABLE IF NOT EXISTS forecasts (
+                id INTEGER PRIMARY KEY,
+                product_id INTEGER NOT NULL,
+                forecast_date TEXT NOT NULL,
+                quantity REAL NOT NULL,
+                model TEXT NOT NULL,
+                mae REAL,
+                created_at TEXT NOT NULL DEFAULT (datetime('now')),
+                FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+                UNIQUE(product_id, forecast_date, model)
+            );
             """
         )
         connection.commit()

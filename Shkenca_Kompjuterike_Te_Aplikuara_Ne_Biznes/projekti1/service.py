@@ -112,6 +112,14 @@ def restock_product(
             "UPDATE products SET stock_qty = ? WHERE id = ?",
             (new_stock, product["id"]),
         )
+        connection.execute(
+            """
+            INSERT INTO stock_movements
+                (product_id, quantity_change, movement_type, note)
+            VALUES (?, ?, 'restock', 'Restock i regjistruar nga CLI/aplikacioni')
+            """,
+            (product["id"], amount),
+        )
         return new_stock
 
 
@@ -224,6 +232,14 @@ def record_sale(
             connection.execute(
                 "UPDATE products SET stock_qty = stock_qty - ? WHERE id = ?",
                 (quantity, product["id"]),
+            )
+            connection.execute(
+                """
+                INSERT INTO stock_movements
+                    (product_id, quantity_change, movement_type, note)
+                VALUES (?, ?, 'sale', 'Shitje e regjistruar')
+                """,
+                (product["id"], -quantity),
             )
         return sale_id, total
 

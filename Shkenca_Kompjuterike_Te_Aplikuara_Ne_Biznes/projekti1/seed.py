@@ -82,7 +82,9 @@ def seed_demo_data(database_path: Optional[DatabasePath] = None) -> None:
 def main() -> None:
     init_db()
     seed_demo_data()
-    print("Baza e të dhënave u inicializua me të dhëna demonstrimi.")
+    from forecast import seed_synthetic_sales
+    count = seed_synthetic_sales(90)
+    print(f"Baza u inicializua. U ngarkuan {count} rreshta kërkese historike.")
 
 
 if __name__ == "__main__":
