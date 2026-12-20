@@ -6,17 +6,17 @@ from typing import Any
 import pandas as pd
 from sklearn.metrics import accuracy_score, classification_report
 
-from src.cross_validation import (
+from Hyrje_Ne_AI.projekti1.src.cross_validation import (
     create_stratified_folds,
     cross_validate_estimators,
     cross_validate_one_r,
 )
-from src.decision_tree import (
+from Hyrje_Ne_AI.projekti1.src.decision_tree import (
     create_decision_tree,
     save_tree_feature_importance,
     save_tree_visualization,
 )
-from src.evaluation import (
+from Hyrje_Ne_AI.projekti1.src.evaluation import (
     METRIC_COLUMNS,
     evaluate_predictions,
     plot_accuracy_comparison,
@@ -25,11 +25,11 @@ from src.evaluation import (
     plot_model_metrics_comparison,
     plot_one_r_errors,
 )
-from src.exploration import run_exploration
-from src.knn import K_VALUES, train_knn_models
-from src.naive_bayes import create_naive_bayes_model
-from src.oner import fit_one_r
-from src.preprocessing import (
+from Hyrje_Ne_AI.projekti1.src.exploration import run_exploration
+from Hyrje_Ne_AI.projekti1.src.knn import K_VALUES, train_knn_models
+from Hyrje_Ne_AI.projekti1.src.naive_bayes import create_naive_bayes_model
+from Hyrje_Ne_AI.projekti1.src.oner import fit_one_r
+from Hyrje_Ne_AI.projekti1.src.preprocessing import (
     CLASS_NAMES,
     DATA_PATH,
     PROJECT_ROOT,

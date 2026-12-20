@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-from src.preprocessing import CLASS_NAMES, FEATURE_COLUMNS, TARGET_COLUMN
+from Hyrje_Ne_AI.projekti1.src.preprocessing import CLASS_NAMES, FEATURE_COLUMNS, TARGET_COLUMN
 
 
 def run_exploration(data: pd.DataFrame, results_dir: Path) -> None:

@@ -9,7 +9,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 
-from src.preprocessing import FEATURE_COLUMNS
+from Hyrje_Ne_AI.projekti1.src.preprocessing import FEATURE_COLUMNS
 
 
 def create_decision_tree(

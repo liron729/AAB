@@ -6,7 +6,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from src.preprocessing import FEATURE_COLUMNS
+from Hyrje_Ne_AI.projekti1.src.preprocessing import FEATURE_COLUMNS
 
 
 K_VALUES = (3, 5, 7)

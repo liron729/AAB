@@ -12,7 +12,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import StratifiedKFold, cross_validate
 
-from src.oner import fit_one_r
+from Hyrje_Ne_AI.projekti1.src.oner import fit_one_r
 
 
 SCORING = {
